@@ -1,9 +1,9 @@
 name: Publish to Maven Central
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
+  push:
+    tags:
+      - '**'
 
 jobs:
   publish:
@@ -42,4 +42,4 @@ jobs:
         SIGNING_KEY_ID: ${{ secrets.SIGNING_KEY_ID }}
         SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-      run: ./gradlew publish
+      run: ./gradlew publishToMavenCentral
